@@ -1,4 +1,8 @@
-Thumbs.db
-.DS_Store
-*.log
-.cursor/
+node_modules
+.next
+out
+.env*
+!.env.example
+next-env.d.ts
+
+.vercel

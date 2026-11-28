@@ -1,0 +1,574 @@
+@import "tailwindcss";
+@import "../toolkit/styles/toolkit.css";
+
+/*
+ * MIDDLETON & OVERTON SPORTS FC — design system
+ * Direction: matchday-night sports editorial. Ink canvas, club claret, coastal sky blue
+ * (both from the original site's palette), heavy condensed display type, hairline data panels.
+ * Light bands use .tk-invert (paper canvas, ink text).
+ */
+@theme {
+  --color-canvas: #0b0a0c;
+  --color-surface: #151317;
+  --color-ink: #f2eee8;
+  --color-subtle: #a7a0a4;
+  --color-line: #29242a;
+  --color-accent: #9e1535; /* original --claret-bright */
+  --color-accent-ink: #ffffff;
+  --color-claret: #7a1028; /* original --claret (crest) */
+  --color-claret-deep: #5c0c1e;
+  --color-sky: #00a8e6; /* original --blue */
+  --color-sky-bright: #33c4ff;
+
+  --font-display: "Archivo Variable", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --radius-card: 0.375rem;
+}
+
+:root {
+  --header-h: 4.5rem;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  body {
+    font-stretch: 100%;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sky-bright);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+}
+
+/* ---------- Typography ---------- */
+@utility display {
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+}
+@utility condensed {
+  font-stretch: 75%;
+}
+@utility eyebrow {
+  font-size: 0.72rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-stretch: 100%;
+}
+@utility serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-stretch: 100%;
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+@utility text-display-2xl {
+  font-size: clamp(3.4rem, 13.5vw, 13.5rem);
+}
+@utility text-display-hero {
+  font-size: clamp(3rem, 10.5vw, 10.25rem);
+}
+
+/* Inline text links inside copy. */
+.prose-club a:not(.btn),
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklab, var(--color-sky) 70%, transparent);
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+.prose-club a:not(.btn):hover,
+.link:hover {
+  color: var(--color-sky-bright);
+  text-decoration-color: currentColor;
+}
+.tk-invert .prose-club a:not(.btn):hover,
+.tk-invert .link:hover {
+  color: var(--color-accent);
+}
+/* Sky blue is for dark surfaces; on paper bands accents switch to claret (AA contrast). */
+.tk-invert .text-sky-bright {
+  color: var(--color-accent);
+}
+.tk-invert .prose-club a:not(.btn),
+.tk-invert .link {
+  text-decoration-color: color-mix(in oklab, var(--color-accent) 70%, transparent);
+}
+.prose-club p + p {
+  margin-top: 1.1em;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --_bg: transparent;
+  --_fg: var(--color-ink);
+  --_bd: color-mix(in oklab, var(--color-ink) 28%, transparent);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.15rem 0.8rem 1.25rem;
+  border: 1px solid var(--_bd);
+  border-radius: var(--radius-card);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  overflow: hidden;
+  transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-ink);
+  transform: translateY(101%);
+  transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.btn:hover::before {
+  transform: translateY(0);
+}
+.btn:hover {
+  color: var(--color-canvas);
+  border-color: var(--color-ink);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-primary {
+  --_bg: var(--color-accent);
+  --_fg: #fff;
+  --_bd: var(--color-accent);
+}
+.btn-primary::before {
+  background: #fff;
+}
+.btn-primary:hover {
+  color: var(--color-claret);
+  border-color: #fff;
+}
+.btn .btn-arrow {
+  display: inline-grid;
+  overflow: hidden;
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+.btn .btn-arrow > svg {
+  grid-area: 1 / 1;
+  width: 1em;
+  height: 1em;
+  transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.btn .btn-arrow > svg:last-child {
+  transform: translate(-120%, 120%);
+}
+.btn:hover .btn-arrow > svg:first-child {
+  transform: translate(120%, -120%);
+}
+.btn:hover .btn-arrow > svg:last-child {
+  transform: translate(0, 0);
+}
+.btn .btn-arrow.is-right > svg:last-child {
+  transform: translateX(-120%);
+}
+.btn:hover .btn-arrow.is-right > svg:first-child {
+  transform: translateX(120%);
+}
+.btn:hover .btn-arrow.is-right > svg:last-child {
+  transform: translateX(0);
+}
+
+/* ---------- Surfaces ---------- */
+.panel {
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--color-surface) 82%, transparent);
+}
+.hairline-top {
+  border-top: 1px solid var(--color-line);
+}
+
+/* Pitch-line motif used behind heroes (halfway line, centre circle). */
+.pitch-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: color-mix(in oklab, var(--color-ink) 7%, transparent);
+}
+
+/* Slowly drifting claret glow (subtle background movement). */
+.ambient-glow {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 45% at 70% 40%, color-mix(in oklab, var(--color-claret) 55%, transparent), transparent 70%),
+    radial-gradient(30% 35% at 15% 85%, color-mix(in oklab, var(--color-sky) 14%, transparent), transparent 70%);
+  filter: blur(20px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-glow {
+    animation: mo-drift 22s ease-in-out infinite alternate;
+  }
+}
+@keyframes mo-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-6%, 4%, 0) scale(1.08); }
+}
+
+/* Live pulse dot for live data panels. */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-sky-bright);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: mo-pulse 1.8s ease-out infinite;
+  }
+}
+@keyframes mo-pulse {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  transition: background-color 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+}
+.site-header[data-scrolled="true"] {
+  background: color-mix(in oklab, var(--color-canvas) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-color: var(--color-line);
+}
+
+/* ---------- FA Full-Time widgets (normalised after injection) ---------- */
+.ft-host {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  min-height: 12rem;
+}
+.ft-host table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ft-host td {
+  padding: 0.55rem 0.5rem;
+  vertical-align: middle;
+}
+.ft-host a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s;
+}
+.ft-host a:hover {
+  color: var(--color-sky-bright);
+}
+.ft-host tr {
+  border-bottom: 1px solid var(--color-line);
+}
+.ft-host tr.ft-date {
+  border-bottom: 0;
+}
+.ft-host tr.ft-date td {
+  padding-top: 1.1rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sky-bright);
+}
+.ft-host tr.ft-head td {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-subtle);
+  padding-top: 0.25rem;
+}
+.ft-host tr.ft-row:hover {
+  background: color-mix(in oklab, var(--color-ink) 4%, transparent);
+}
+.ft-host tr.ft-club {
+  background: color-mix(in oklab, var(--color-accent) 26%, transparent);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+.ft-host tr.ft-club:hover {
+  background: color-mix(in oklab, var(--color-accent) 34%, transparent);
+}
+.ft-host td.ft-num {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-stretch: 85%;
+}
+.ft-host td.ft-team {
+  text-align: left;
+  font-weight: 500;
+}
+.ft-host td.ft-home {
+  text-align: right;
+}
+.ft-host td.ft-away {
+  text-align: left;
+}
+.ft-host td.ft-home,
+.ft-host td.ft-away {
+  font-size: 0.85rem;
+  line-height: 1.25;
+  color: color-mix(in oklab, var(--color-ink) 78%, transparent);
+}
+.ft-host td.ft-club-name {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.ft-host td.ft-pts {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.ft-host td.ft-comp {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--color-subtle);
+  width: 1%;
+  white-space: nowrap;
+}
+.ft-host td.ft-venue {
+  font-size: 0.72rem;
+  color: var(--color-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ft-host td.ft-score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  width: 1.5rem;
+  font-size: 1rem;
+}
+.ft-host tr.ft-foot {
+  border-bottom: 0;
+}
+.ft-host tr.ft-foot td {
+  padding-top: 1rem;
+  font-size: 0.72rem;
+  color: var(--color-subtle);
+}
+.ft-host tr.ft-foot table tr {
+  border: 0;
+}
+.ft-host tr.ft-foot img {
+  display: inline-block;
+  max-width: none;
+  filter: grayscale(1) brightness(1.6);
+}
+@media (max-width: 639px) {
+  .ft-host {
+    font-size: 0.82rem;
+  }
+  .ft-host td {
+    padding: 0.5rem 0.3rem;
+  }
+  .ft-host td.ft-venue {
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+  }
+}
+.ft-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+/* ---------- History ---------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.data-table thead th {
+  text-align: left;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-subtle);
+  padding: 0 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--color-ink);
+}
+.data-table tbody tr {
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color 0.2s;
+}
+.data-table tbody tr:hover {
+  background: color-mix(in oklab, var(--color-ink) 4%, transparent);
+}
+.data-table tbody th,
+.data-table tbody td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.data-table tbody th {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-stretch: 85%;
+}
+
+/* ---------- Embeds ---------- */
+.embed-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+.embed-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- FAQ ---------- */
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item .faq-icon {
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 0.45s cubic-bezier(0.19, 1, 0.22, 1), content-visibility 0.45s allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+  :root {
+    interpolate-size: allow-keywords;
+  }
+}
+
+/* ---------- Forms ---------- */
+.field {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 30%, transparent);
+  background: transparent;
+  padding: 0.65rem 0;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  transition: border-color 0.25s;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-ink);
+}
+.field:focus-visible {
+  outline: 2px solid var(--color-sky-bright);
+  outline-offset: 4px;
+}
+
+/* ---------- Intro loader ---------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+/* Returning visitors (same session), reduced motion: never shown. Set by an inline head script. */
+html.intro-skip .intro {
+  display: none;
+}
+/* Safety net: if JS never runs, the overlay hides itself. */
+@keyframes mo-intro-failsafe {
+  to { opacity: 0; visibility: hidden; }
+}
+.intro {
+  animation: mo-intro-failsafe 0.4s ease 5.5s forwards;
+}
+html.intro-done .intro {
+  pointer-events: none;
+}
+.intro .liquid-glass-logo {
+  min-height: 0;
+}
+
+/* Route curtain (client navigation only). */
+.route-curtain > span {
+  transform-origin: top;
+  animation: mo-curtain 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+@keyframes mo-curtain {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0); }
+}
+
+/* Fluid section spacing. */
+@utility section-y {
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+}
+
+@media print {
+  .site-header,
+  .intro,
+  .no-print {
+    display: none !important;
+  }
+}
