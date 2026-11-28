@@ -48,13 +48,13 @@ export default function HistoryPage() {
       </PageHero>
 
       <div className="container-x grid gap-12 pb-24 lg:grid-cols-12">
-        <aside className="lg:col-span-3">
+        <aside className="min-w-0 lg:col-span-3">
           <div className="sticky top-[calc(var(--header-h)+0.5rem)] z-10 -mx-[var(--gutter)] bg-canvas/90 px-[var(--gutter)] py-4 backdrop-blur lg:top-28 lg:mx-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
             <HistoryToc />
           </div>
         </aside>
 
-        <div className="space-y-28 lg:col-span-9">
+        <div className="min-w-0 space-y-28 lg:col-span-9">
           {/* Overview */}
           <section id="overview" aria-labelledby="overview-title" className="scroll-mt-32">
             <Subheading id="overview-title" index="01">

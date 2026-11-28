@@ -137,20 +137,20 @@ export default function Home() {
           </FadeIn>
 
           <div className="mt-8 grid gap-5 lg:grid-cols-12">
-            <FadeIn className="panel lg:sticky lg:top-24 lg:col-span-7 lg:self-start">
+            <FadeIn className="panel min-w-0 lg:sticky lg:top-24 lg:col-span-7 lg:self-start">
               <PanelHeader title={table.title} />
               <div className="px-3 pb-5 md:px-5">
                 <FullTimeWidget code={table.code} kind="table" />
               </div>
             </FadeIn>
-            <div className="grid gap-5 lg:col-span-5">
-              <FadeIn className="panel" delay={0.1}>
+            <div className="grid min-w-0 grid-cols-1 gap-5 lg:col-span-5">
+              <FadeIn className="panel min-w-0" delay={0.1}>
                 <PanelHeader title={fixtures.title} />
                 <div className="px-3 pb-5 md:px-5">
                   <FullTimeWidget code={fixtures.code} kind="fixtures" />
                 </div>
               </FadeIn>
-              <FadeIn className="panel" delay={0.2}>
+              <FadeIn className="panel min-w-0" delay={0.2}>
                 <PanelHeader title={results.title} />
                 <div className="px-3 pb-5 md:px-5">
                   <FullTimeWidget code={results.code} kind="results" maxResults={results.maxResults} />
@@ -292,7 +292,7 @@ export default function Home() {
               </div>
             </FadeIn>
 
-            <div className="grid gap-5 lg:col-span-5">
+            <div className="grid min-w-0 grid-cols-1 gap-5 lg:col-span-5">
               <FadeIn className="panel p-6 md:p-8" delay={0.1}>
                 <h3 className="condensed text-2xl font-bold uppercase">Message the club</h3>
                 <div className="mt-6">
