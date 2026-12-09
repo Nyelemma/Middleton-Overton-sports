@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { sponsorsOf, statsOf, type Player } from "@/content/players";
 import { Crest } from "../Crest";
@@ -9,24 +10,36 @@ export function PlayerCard({ player, groupShort }: { player: Player; groupShort:
   const stats = statsOf(player);
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface transition-[border-color,transform] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 hover:border-ink/40">
-      {/* Photo slot. Replace with the player's photo when it arrives. */}
+      {/* Photo slot: the uploaded photo (Pages CMS) or an "Image coming soon" placeholder. */}
       <div className="relative aspect-[4/5] overflow-hidden bg-[radial-gradient(120%_90%_at_70%_15%,color-mix(in_oklab,var(--color-claret)_75%,transparent),transparent_70%),linear-gradient(180deg,#1a1216,#0e0b0d)]">
-        <div aria-hidden className="absolute -right-[18%] -bottom-[12%] w-[78%] opacity-[0.12] transition-transform duration-700 group-hover:scale-105 group-hover:-rotate-6">
-          <Crest size={320} alt="" className="h-auto w-full" />
-        </div>
-        <span
-          aria-hidden
-          className="display absolute left-4 top-3 text-[5.5rem] leading-none text-transparent [-webkit-text-stroke:1px_color-mix(in_oklab,white_35%,transparent)]"
-        >
-          {initials}
-        </span>
+        {player.photo ? (
+          <Image
+            src={player.photo}
+            alt={`${player.first} ${player.last}`}
+            fill
+            sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+            className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <>
+            <div aria-hidden className="absolute -right-[18%] -bottom-[12%] w-[78%] opacity-[0.12] transition-transform duration-700 group-hover:scale-105 group-hover:-rotate-6">
+              <Crest size={320} alt="" className="h-auto w-full" />
+            </div>
+            <span
+              aria-hidden
+              className="display absolute left-4 top-3 text-[5.5rem] leading-none text-transparent [-webkit-text-stroke:1px_color-mix(in_oklab,white_35%,transparent)]"
+            >
+              {initials}
+            </span>
+            <p className="eyebrow absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/70 to-transparent px-4 pb-4 pt-10 text-[0.62rem] text-white/75">
+              <span aria-hidden className="h-px w-5 bg-sky-bright" />
+              Image coming soon
+            </p>
+          </>
+        )}
         <span className="eyebrow absolute right-4 top-4 rounded-full bg-black/35 px-2.5 py-1 text-[0.6rem] text-white/80 backdrop-blur">
           {groupShort}
         </span>
-        <p className="eyebrow absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/70 to-transparent px-4 pb-4 pt-10 text-[0.62rem] text-white/75">
-          <span aria-hidden className="h-px w-5 bg-sky-bright" />
-          Image coming soon
-        </p>
       </div>
 
       <div className="flex flex-1 flex-col p-4 md:p-5">

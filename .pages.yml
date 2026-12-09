@@ -1,0 +1,55 @@
+# Pages CMS (https://pagescms.org) – edit the Players page in a simple form.
+# Every Save is a commit to GitHub (branch redesign-2026); Vercel then rebuilds the site (1–2 minutes).
+# Stats (apps, goals, assists, POTM) are NOT edited here: they update automatically every Sunday
+# from The FA Full-Time.
+media:
+  input: public/images/players
+  output: /images/players
+
+content:
+  - name: squad
+    label: Players & sponsors
+    type: file
+    path: src/content/squad.json
+    format: json
+    fields:
+      - name: season
+        label: Season
+        type: string
+        description: "Shown at the top of the Players page, e.g. 2026/27"
+        required: true
+      - name: players
+        label: Players
+        type: object
+        list: true
+        description: "Drag to reorder. Players appear on the website in this order within their group."
+        fields:
+          - { name: first, label: First name, type: string, required: true }
+          - { name: last, label: Surname, type: string, required: true }
+          - name: group
+            label: Group on the website
+            type: select
+            required: true
+            options:
+              values:
+                - { value: goalkeepers, label: Goalkeepers }
+                - { value: defenders, label: Defenders }
+                - { value: midfielders, label: Midfielders }
+                - { value: attackers, label: Attackers }
+          - name: positions
+            label: Positions
+            type: string
+            description: "As shown on the card, e.g. Centre back / Central midfield"
+          - name: sponsors
+            label: Sponsored by
+            type: string
+            list: true
+            description: "Add one line per sponsor. Leave empty to show 'Available to sponsor'."
+          - name: photo
+            label: Photo
+            type: image
+            description: "Portrait photo works best (head and shoulders near the top). Leave empty to show 'Image coming soon'."
+          - name: fullTimeName
+            label: Name on FA Full-Time (only if different)
+            type: string
+            description: "Only needed when Full-Time spells the name differently, written 'Surname, First name', e.g. Nye, Michael. This is how the weekly stats find the right player."
