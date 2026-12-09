@@ -7,6 +7,7 @@ import { SmoothScroll } from "@toolkit/animations/lenis/SmoothScroll";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { IntroLoader } from "@/components/IntroLoader";
+import { Analytics } from "@/components/Analytics";
 import { INTRO_SCRIPT } from "@/lib/intro";
 import { site } from "@/site";
 
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <Analytics />
         <IntroLoader />
         <SmoothScroll>
           <SiteHeader />
