@@ -9,6 +9,9 @@ history, links and copy are copied verbatim into:
 - `src/site.ts` — club details, links, nav, sponsors, sponsor payment links, FA Full-Time widget codes
 - `src/content/history.ts` — names, grounds, team numbers, honours (inconsistencies intentional)
 - `src/content/home.tsx` — FAQ + home JSON-LD
+- `src/content/players.ts` — 2026/27 squad from the club's handwritten positional guide (one group per
+  player = first position written); player sponsors only when confirmed by the club's social media.
+  Player stats are NOT copied: Full-Time blocks embedding/fetching, so the page links to Full-Time.
 Never reword, correct or invent club information. Change it only when the club asks.
 
 ## URLs

@@ -6,7 +6,7 @@ import type { NextConfig } from "next";
  * at /about, /history and /sponsor internally; the .html URLs are rewritten to them and the bare
  * paths redirect to the .html versions so there is only ever one indexable URL per page.
  */
-const pages = ["about", "history", "sponsor"];
+const pages = ["about", "history", "players", "sponsor"];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

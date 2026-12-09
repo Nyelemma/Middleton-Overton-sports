@@ -44,6 +44,7 @@ export const site = {
   nav: [
     { label: "About", href: "/about.html" },
     { label: "History", href: "/history.html" },
+    { label: "Players", href: "/players.html" },
     { label: "Sponsors", href: "/#sponsors" },
     { label: "League, fixtures & results", short: "League", href: "/#league" },
     { label: "Photos", href: "/#instagram" },

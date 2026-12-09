@@ -8,6 +8,7 @@ const clubLinks = [
   { label: "Home", href: "/" },
   { label: "About the club", href: "/about.html" },
   { label: "Club history", href: "/history.html" },
+  { label: "Players", href: "/players.html" },
   { label: "Sponsor us", href: "/sponsor.html" },
   { label: "Club questions", href: "/#faq" },
   { label: "Contact", href: "/#contact" },
