@@ -51,10 +51,10 @@ export const playerStatsUrl =
 
 export const players: Player[] = [
   // Goalkeepers
-  { first: "Niall", last: "Beresford", positions: "Goalkeeper", group: "goalkeepers" },
+  { first: "Niall", last: "Beresford", positions: "Goalkeeper", group: "goalkeepers", sponsor: "MN Coaching" },
 
   // Defenders
-  { first: "Mikey", last: "Nye", ft: "Nye, Michael", positions: "Right back / Right mid / Right attacking midfield", group: "defenders" },
+  { first: "Mikey", last: "Nye", ft: "Nye, Michael", positions: "Right back / Right mid / Right attacking midfield", group: "defenders", sponsor: "Atkinsons Sandwich Bar" },
   { first: "Miles", last: "Davis", positions: "Full back", group: "defenders" },
   { first: "Aidan", last: "Croskery", positions: "Left back / Right back", group: "defenders" },
   { first: "Cameron", last: "Isherwood", positions: "Full back / Winger / Central midfield", group: "defenders" },
@@ -114,7 +114,7 @@ export const players: Player[] = [
   { first: "Alfie", last: "Townend", positions: "Central midfield", group: "midfielders" },
   { first: "Georgie", last: "Johnson", positions: "Central midfield", group: "midfielders" },
   { first: "Luke", last: "Armstrong", positions: "Central midfield", group: "midfielders" },
-  { first: "Tom", last: "Egan", ft: "Egan, Thomas", positions: "Central midfield", group: "midfielders", sponsor: "Hats by Neve" },
+  { first: "Tom", last: "Egan", ft: "Egan, Thomas", positions: "Central midfield", group: "midfielders", sponsor: ["Hats by Neve", "MOS WAGs"] },
   {
     first: "Nick",
     last: "Grundy",
