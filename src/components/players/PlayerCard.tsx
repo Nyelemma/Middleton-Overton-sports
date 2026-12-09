@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Player } from "@/content/players";
+import { sponsorsOf, type Player } from "@/content/players";
 import { Crest } from "../Crest";
 import { ArrowRight } from "../icons";
 
@@ -38,10 +38,14 @@ export function PlayerCard({ player, groupShort }: { player: Player; groupShort:
         <div className="mt-auto pt-5">
           <div className="border-t border-line pt-3">
             <p className="eyebrow text-[0.6rem] text-subtle">Sponsored by</p>
-            {player.sponsor ? (
-              <p className="condensed mt-1.5 text-base font-bold uppercase tracking-wide text-sky-bright">
-                {player.sponsor}
-              </p>
+            {sponsorsOf(player).length ? (
+              <ul className="mt-1.5 space-y-1">
+                {sponsorsOf(player).map((s) => (
+                  <li key={s} className="condensed text-base font-bold uppercase leading-tight tracking-wide text-sky-bright">
+                    {s}
+                  </li>
+                ))}
+              </ul>
             ) : (
               <Link
                 href="/sponsor.html"

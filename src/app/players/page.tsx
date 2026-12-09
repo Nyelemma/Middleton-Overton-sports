@@ -3,7 +3,7 @@ import { FadeIn } from "@/components/FadeIn";
 import { Btn } from "@/components/Btn";
 import { JsonLd, pageGraph } from "@/components/JsonLd";
 import { PlayerCard } from "@/components/players/PlayerCard";
-import { groups, players, playerStatsUrl, squadSeason } from "@/content/players";
+import { groups, players, playerStatsUrl, sponsorsOf, squadSeason } from "@/content/players";
 import { pageMetadata } from "@/lib/seo";
 
 const title = "Players | Middleton & Overton Sports FC";
@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 });
 
 export default function PlayersPage() {
-  const sponsored = players.filter((p) => p.sponsor).length;
+  const sponsored = players.reduce((n, p) => n + sponsorsOf(p).length, 0);
   return (
     <main id="main">
       <PageHero crumb="Players" eyebrow={`First team · ${squadSeason}`} title="The squad" titleId="players-page-title">

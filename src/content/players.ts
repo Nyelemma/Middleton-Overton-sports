@@ -16,8 +16,11 @@ export type Player = {
   last: string;
   positions: string;
   group: Group;
-  sponsor?: string;
+  /** One sponsor, or several when a player has more than one. */
+  sponsor?: string | string[];
 };
+
+export const sponsorsOf = (p: Player) => (p.sponsor ? ([] as string[]).concat(p.sponsor) : []);
 
 export const groups: { id: Group; label: string; short: string }[] = [
   { id: "goalkeepers", label: "Goalkeepers", short: "GK" },
@@ -55,7 +58,7 @@ export const players: Player[] = [
     last: "Dwyer",
     positions: "Left back / Left wing",
     group: "defenders",
-    sponsor: "Captain Kirk Boxing",
+    sponsor: ["Captain Kirk Boxing", "Infinite Illusion Films"],
   },
   { first: "James", last: "Birch", positions: "Centre back", group: "defenders" },
   { first: "Josh", last: "Stachurski", positions: "Centre back", group: "defenders" },
