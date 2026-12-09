@@ -113,6 +113,6 @@ export const players: Player[] = [
   { first: "Josh", last: "Byrne", positions: "Striker", group: "attackers" },
   { first: "Oliwier", last: "Rusakiewicz", positions: "Winger / Striker", group: "attackers" },
   // Not in the handwritten guide: added at the club's request (names as registered on Full-Time).
-  { first: "Connor", last: "Cornthwaite", positions: "Attacker", group: "attackers" },
-  { first: "Ciaran", last: "Kilifin", positions: "Attacker", group: "attackers" },
+  { first: "Connor", last: "Cornthwaite", positions: "Striker", group: "attackers" },
+  { first: "Ciaran", last: "Kilifin", positions: "Striker", group: "attackers" },
 ];
