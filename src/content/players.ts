@@ -38,13 +38,6 @@ export const playerStatsUrl =
 export const players: Player[] = [
   // Goalkeepers
   { first: "Niall", last: "Beresford", positions: "Goalkeeper", group: "goalkeepers" },
-  {
-    first: "Jakub",
-    last: "Rusakiewicz",
-    positions: "Goalkeeper / Centre back / Centre mid",
-    group: "goalkeepers",
-    sponsor: "Blueframe Digital",
-  },
 
   // Defenders
   { first: "Mikey", last: "Nye", positions: "Right back / Right mid / Right attacking midfield", group: "defenders" },
@@ -59,6 +52,14 @@ export const players: Player[] = [
     positions: "Left back / Left wing",
     group: "defenders",
     sponsor: ["Captain Kirk Boxing", "Infinite Illusion Films"],
+  },
+  // Listed GK first in the guide; placed in defenders at the club's request.
+  {
+    first: "Jakub",
+    last: "Rusakiewicz",
+    positions: "Goalkeeper / Centre back / Centre mid",
+    group: "defenders",
+    sponsor: "Blueframe Digital",
   },
   { first: "James", last: "Birch", positions: "Centre back", group: "defenders" },
   { first: "Josh", last: "Stachurski", positions: "Centre back", group: "defenders" },
