@@ -3,7 +3,7 @@ import { FadeIn } from "@/components/FadeIn";
 import { Btn } from "@/components/Btn";
 import { JsonLd, pageGraph } from "@/components/JsonLd";
 import { PlayerCard } from "@/components/players/PlayerCard";
-import { groups, players, playerStatsUrl, sponsorsOf, squadSeason } from "@/content/players";
+import { groups, players, playerStatsUrl, sponsorsOf, squadSeason, statsUpdated } from "@/content/players";
 import { pageMetadata } from "@/lib/seo";
 
 const title = "Players | Middleton & Overton Sports FC";
@@ -33,11 +33,23 @@ export default function PlayersPage() {
               <dd className="display tabular mt-2 text-5xl">{sponsored}</dd>
             </div>
           </dl>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col items-start gap-3 md:items-end">
+            <p className="text-sm text-subtle">
+              Season stats from The FA Full-Time, updated every Sunday · last updated{" "}
+              <time dateTime={statsUpdated} className="text-ink">
+                {new Date(`${statsUpdated}T12:00:00Z`).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </time>
+            </p>
+            <div className="flex flex-wrap gap-3">
             <Btn href={playerStatsUrl} variant="primary">
               Season stats on The FA Full-Time
             </Btn>
             <Btn href="/sponsor.html">Sponsor a player</Btn>
+            </div>
           </div>
         </div>
       </PageHero>

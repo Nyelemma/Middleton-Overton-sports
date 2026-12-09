@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { sponsorsOf, type Player } from "@/content/players";
+import { sponsorsOf, statsOf, type Player } from "@/content/players";
 import { Crest } from "../Crest";
 import { ArrowRight } from "../icons";
 
 /** Squad card: photo slot ("Image coming soon"), name, positions, sponsor. */
 export function PlayerCard({ player, groupShort }: { player: Player; groupShort: string }) {
   const initials = `${player.first[0]}${player.last[0]}`;
+  const stats = statsOf(player);
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface transition-[border-color,transform] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 hover:border-ink/40">
       {/* Photo slot. Replace with the player's photo when it arrives. */}
@@ -34,6 +35,31 @@ export function PlayerCard({ player, groupShort }: { player: Player; groupShort:
           <span className="block text-[clamp(1.7rem,2.4vw,2.1rem)]">{player.last}</span>
         </h3>
         <p className="mt-3 text-sm leading-snug text-ink/80">{player.positions}</p>
+
+        {stats ? (
+          <dl
+            className="mt-4 grid grid-cols-4 gap-px overflow-hidden rounded-[4px] border border-line bg-line"
+            aria-label={`${player.first} ${player.last}: ${stats.apps} ${stats.apps === 1 ? "app" : "apps"}, ${stats.assists} ${stats.assists === 1 ? "assist" : "assists"}, ${stats.goals} ${stats.goals === 1 ? "goal" : "goals"}, ${stats.potm} POTM`}
+          >
+            {(
+              [
+                ["Apps", stats.apps],
+                ["Assists", stats.assists],
+                ["Goals", stats.goals],
+                ["POTM", stats.potm],
+              ] as const
+            ).map(([k, v]) => (
+              <div key={k} className="flex flex-col-reverse bg-canvas px-1 py-2 text-center">
+                <dt className="mt-1 text-[0.55rem] font-semibold uppercase tracking-[0.08em] text-subtle">{k}</dt>
+                <dd className="display tabular text-[1.35rem] leading-none">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <p className="mt-4 rounded-[4px] border border-dashed border-line px-3 py-2.5 text-xs text-subtle">
+            No Full-Time stats recorded yet
+          </p>
+        )}
 
         <div className="mt-auto pt-5">
           <div className="border-t border-line pt-3">

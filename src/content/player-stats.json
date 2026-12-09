@@ -1,0 +1,175 @@
+{
+  "updated": "2026-12-09",
+  "source": "https://fulltime.thefa.com/displayTeam.html?divisionseason=109305413&teamID=222580835#tab-2",
+  "note": "Player Season Totals from The FA Full-Time, copied as shown. Keys are the Full-Time 'Player Name' (lower-cased). goals = Overall Goals (incl. penalties); potm = Player Of Match. Blank cells on Full-Time = 0.",
+  "players": {
+    "armstrong, luke": {
+      "apps": 10,
+      "goals": 0,
+      "assists": 0,
+      "potm": 1
+    },
+    "beresford, niall": {
+      "apps": 7,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    },
+    "birch, james": {
+      "apps": 6,
+      "goals": 0,
+      "assists": 0,
+      "potm": 1
+    },
+    "burba, jack": {
+      "apps": 5,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    },
+    "butler, elliott": {
+      "apps": 4,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    },
+    "cornthwaite, connor": {
+      "apps": 3,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    },
+    "coward, keian": {
+      "apps": 9,
+      "goals": 0,
+      "assists": 1,
+      "potm": 0
+    },
+    "croskery, aidan": {
+      "apps": 5,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    },
+    "davis, miles": {
+      "apps": 1,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    },
+    "dwyer, jake": {
+      "apps": 6,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    },
+    "egan, thomas": {
+      "apps": 7,
+      "goals": 2,
+      "assists": 1,
+      "potm": 1
+    },
+    "fisher, adam": {
+      "apps": 7,
+      "goals": 1,
+      "assists": 0,
+      "potm": 1
+    },
+    "freeman, kellen": {
+      "apps": 11,
+      "goals": 0,
+      "assists": 4,
+      "potm": 0
+    },
+    "gardner, jack": {
+      "apps": 9,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    },
+    "grundy, nick": {
+      "apps": 9,
+      "goals": 6,
+      "assists": 1,
+      "potm": 2
+    },
+    "horton, daniel": {
+      "apps": 6,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    },
+    "howis, thomas": {
+      "apps": 7,
+      "goals": 3,
+      "assists": 0,
+      "potm": 1
+    },
+    "isherwood, cameron": {
+      "apps": 10,
+      "goals": 0,
+      "assists": 1,
+      "potm": 1
+    },
+    "johnson, georgie": {
+      "apps": 6,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    },
+    "kilifin, ciaran": {
+      "apps": 2,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    },
+    "nye, michael": {
+      "apps": 4,
+      "goals": 0,
+      "assists": 1,
+      "potm": 0
+    },
+    "potts, kieran": {
+      "apps": 10,
+      "goals": 3,
+      "assists": 1,
+      "potm": 2
+    },
+    "potts, rhys": {
+      "apps": 6,
+      "goals": 0,
+      "assists": 1,
+      "potm": 0
+    },
+    "pye, james": {
+      "apps": 11,
+      "goals": 1,
+      "assists": 0,
+      "potm": 0
+    },
+    "rusakiewicz, jakub": {
+      "apps": 11,
+      "goals": 0,
+      "assists": 0,
+      "potm": 2
+    },
+    "rusakiewicz, oliwier": {
+      "apps": 3,
+      "goals": 1,
+      "assists": 0,
+      "potm": 0
+    },
+    "stachurski, josh": {
+      "apps": 6,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    },
+    "townend, alfie": {
+      "apps": 5,
+      "goals": 0,
+      "assists": 0,
+      "potm": 0
+    }
+  }
+}

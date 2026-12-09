@@ -9,7 +9,9 @@
  * Sponsors come only from player sponsors confirmed in the club's social media work (sponsor posts
  * and the 12 Days of ChristMOS graphics). Leave `sponsor` undefined when none is confirmed.
  */
-export type Group = "goalkeepers" | "defenders" | "midfielders" | "attackers";
+import playerStats from "./player-stats.json";
+
+export type Group ="goalkeepers" | "defenders" | "midfielders" | "attackers";
 
 export type Player = {
   first: string;
@@ -18,9 +20,21 @@ export type Player = {
   group: Group;
   /** One sponsor, or several when a player has more than one. */
   sponsor?: string | string[];
+  /** Name as registered on The FA Full-Time ("Last, First") when it differs from first/last. */
+  ft?: string;
 };
 
 export const sponsorsOf = (p: Player) => (p.sponsor ? ([] as string[]).concat(p.sponsor) : []);
+
+export type PlayerStats = { apps: number; goals: number; assists: number; potm: number };
+
+/** This player's Full-Time season totals, or undefined if Full-Time has no record for them. */
+export function statsOf(p: Player): PlayerStats | undefined {
+  const key = (p.ft ?? `${p.last}, ${p.first}`).toLowerCase();
+  return (playerStats.players as Record<string, PlayerStats>)[key];
+}
+
+export const statsUpdated = playerStats.updated;
 
 export const groups: { id: Group; label: string; short: string }[] = [
   { id: "goalkeepers", label: "Goalkeepers", short: "GK" },
@@ -40,10 +54,10 @@ export const players: Player[] = [
   { first: "Niall", last: "Beresford", positions: "Goalkeeper", group: "goalkeepers" },
 
   // Defenders
-  { first: "Mikey", last: "Nye", positions: "Right back / Right mid / Right attacking midfield", group: "defenders" },
+  { first: "Mikey", last: "Nye", ft: "Nye, Michael", positions: "Right back / Right mid / Right attacking midfield", group: "defenders" },
   { first: "Miles", last: "Davis", positions: "Full back", group: "defenders" },
   { first: "Aidan", last: "Croskery", positions: "Left back / Right back", group: "defenders" },
-  { first: "Cameron", last: "Isherwood", positions: "Full back / Winger / Centre midfield", group: "defenders" },
+  { first: "Cameron", last: "Isherwood", positions: "Full back / Winger / Central midfield", group: "defenders" },
   { first: "Jack", last: "Burba", positions: "Full back / Wing", group: "defenders" },
   { first: "Jack", last: "Gardner", positions: "Right back", group: "defenders" },
   {
@@ -57,7 +71,7 @@ export const players: Player[] = [
   {
     first: "Jakub",
     last: "Rusakiewicz",
-    positions: "Goalkeeper / Centre back / Centre mid",
+    positions: "Goalkeeper / Centre back / Central midfield",
     group: "defenders",
     sponsor: "Blueframe Digital",
   },
@@ -66,40 +80,41 @@ export const players: Player[] = [
   {
     first: "Keian",
     last: "Coward",
-    positions: "Centre back / Centre midfield",
+    positions: "Centre back / Central midfield",
     group: "defenders",
     sponsor: "Ginger Discos",
   },
   {
     first: "Kellen",
     last: "Freeman",
-    positions: "Centre back / Centre midfield",
+    positions: "Centre back / Central midfield",
     group: "defenders",
     sponsor: "Bull Beck Snack Bar",
   },
   {
     first: "Kieran",
     last: "Potts",
-    positions: "Centre back / Centre mid",
+    positions: "Centre back / Central midfield",
     group: "defenders",
     sponsor: "Dash Dynamics",
   },
   { first: "Rhys", last: "Potts", positions: "Full back", group: "defenders" },
-  { first: "Tom", last: "Howis", positions: "Centre back / Full back", group: "defenders" },
+  { first: "Tom", last: "Howis", ft: "Howis, Thomas", positions: "Centre back / Full back", group: "defenders" },
 
   // Midfielders
   {
     first: "Dan",
     last: "Horton",
-    positions: "Holding midfield or Centre midfield",
+    ft: "Horton, Daniel",
+    positions: "Holding midfield or Central midfield",
     group: "midfielders",
     sponsor: "Cakes by Alexandra",
   },
-  { first: "Adam", last: "Fisher", positions: "Centre midfield", group: "midfielders" },
-  { first: "Alfie", last: "Townend", positions: "Centre midfield", group: "midfielders" },
-  { first: "Georgie", last: "Johnson", positions: "Centre midfield", group: "midfielders" },
-  { first: "Luke", last: "Armstrong", positions: "Centre midfield", group: "midfielders" },
-  { first: "Tom", last: "Egan", positions: "Centre mid", group: "midfielders", sponsor: "Hats by Neve" },
+  { first: "Adam", last: "Fisher", positions: "Central midfield", group: "midfielders" },
+  { first: "Alfie", last: "Townend", positions: "Central midfield", group: "midfielders" },
+  { first: "Georgie", last: "Johnson", positions: "Central midfield", group: "midfielders" },
+  { first: "Luke", last: "Armstrong", positions: "Central midfield", group: "midfielders" },
+  { first: "Tom", last: "Egan", ft: "Egan, Thomas", positions: "Central midfield", group: "midfielders", sponsor: "Hats by Neve" },
   {
     first: "Nick",
     last: "Grundy",
