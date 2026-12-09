@@ -8,9 +8,7 @@
       "positions": "Goalkeeper",
       "sponsors": [
         "MN Coaching"
-      ],
-      "photo": "",
-      "fullTimeName": ""
+      ]
     },
     {
       "first": "Mikey",
@@ -20,53 +18,37 @@
       "sponsors": [
         "Atkinsons Sandwich Bar"
       ],
-      "photo": "",
       "fullTimeName": "Nye, Michael"
     },
     {
       "first": "Miles",
       "last": "Davis",
       "group": "defenders",
-      "positions": "Full back",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Right back"
     },
     {
       "first": "Aidan",
       "last": "Croskery",
       "group": "defenders",
-      "positions": "Left back / Right back",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Left back / Right back"
     },
     {
       "first": "Cameron",
       "last": "Isherwood",
-      "group": "defenders",
-      "positions": "Full back / Winger / Central midfield",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "group": "midfielders",
+      "positions": "Right back/ Winger / Central midfield"
     },
     {
       "first": "Jack",
       "last": "Burba",
       "group": "defenders",
-      "positions": "Full back / Wing",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Full back / Wing"
     },
     {
       "first": "Jack",
       "last": "Gardner",
       "group": "defenders",
-      "positions": "Right back",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Right back"
     },
     {
       "first": "Jake",
@@ -76,9 +58,7 @@
       "sponsors": [
         "Captain Kirk Boxing",
         "Infinite Illusion Films"
-      ],
-      "photo": "",
-      "fullTimeName": ""
+      ]
     },
     {
       "first": "Jakub",
@@ -87,66 +67,49 @@
       "positions": "Goalkeeper / Centre back / Central midfield",
       "sponsors": [
         "Blueframe Digital"
-      ],
-      "photo": "",
-      "fullTimeName": ""
+      ]
     },
     {
       "first": "James",
       "last": "Birch",
       "group": "defenders",
-      "positions": "Centre back",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Centre back"
     },
     {
       "first": "Josh",
       "last": "Stachurski",
       "group": "defenders",
-      "positions": "Centre back",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Centre back"
     },
     {
       "first": "Keian",
       "last": "Coward",
-      "group": "defenders",
+      "group": "midfielders",
       "positions": "Centre back / Central midfield",
       "sponsors": [
         "Ginger Discos"
-      ],
-      "photo": "",
-      "fullTimeName": ""
+      ]
     },
     {
       "first": "Kieran",
       "last": "Potts",
-      "group": "defenders",
+      "group": "midfielders",
       "positions": "Centre back / Central midfield",
       "sponsors": [
         "Dash Dynamics"
-      ],
-      "photo": "",
-      "fullTimeName": ""
+      ]
     },
     {
       "first": "Rhys",
       "last": "Potts",
       "group": "defenders",
-      "positions": "Full back",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Full back"
     },
     {
       "first": "Tom",
       "last": "Howis",
       "group": "defenders",
       "positions": "Centre back / Full back",
-      "sponsors": [],
-      "photo": "",
       "fullTimeName": "Howis, Thomas"
     },
     {
@@ -157,55 +120,40 @@
       "sponsors": [
         "Cakes by Alexandra"
       ],
-      "photo": "",
       "fullTimeName": "Horton, Daniel"
     },
     {
       "first": "Kellen",
       "last": "Freeman",
       "group": "midfielders",
-      "positions": "Centre back / Central midfield",
+      "positions": "Central midfield",
       "sponsors": [
         "Bull Beck Snack Bar"
-      ],
-      "photo": "",
-      "fullTimeName": ""
+      ]
     },
     {
       "first": "Adam",
       "last": "Fisher",
       "group": "midfielders",
-      "positions": "Central midfield",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Central midfield"
     },
     {
       "first": "Alfie",
       "last": "Townend",
       "group": "midfielders",
-      "positions": "Central midfield",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Central midfield"
     },
     {
       "first": "Georgie",
       "last": "Johnson",
       "group": "midfielders",
-      "positions": "Central midfield",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Central midfield"
     },
     {
       "first": "Luke",
       "last": "Armstrong",
       "group": "midfielders",
-      "positions": "Central midfield",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Central midfield"
     },
     {
       "first": "Tom",
@@ -216,73 +164,52 @@
         "Hats by Neve",
         "MOS WAGs"
       ],
-      "photo": "",
       "fullTimeName": "Egan, Thomas"
     },
     {
       "first": "Nick",
       "last": "Grundy",
-      "group": "midfielders",
+      "group": "attackers",
       "positions": "Attacking midfield / Striker",
       "sponsors": [
         "Morecambe Gas Services"
-      ],
-      "photo": "",
-      "fullTimeName": ""
+      ]
     },
     {
       "first": "Elliott",
       "last": "Butler",
       "group": "attackers",
-      "positions": "Left wing",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Left wing"
     },
     {
       "first": "James",
       "last": "Pye",
       "group": "attackers",
-      "positions": "Striker / Winger",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Striker / Winger"
     },
     {
       "first": "Josh",
       "last": "Byrne",
       "group": "attackers",
-      "positions": "Striker",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Striker"
     },
     {
       "first": "Oliwier",
       "last": "Rusakiewicz",
       "group": "attackers",
-      "positions": "Winger / Striker",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Winger / Striker"
     },
     {
       "first": "Connor",
       "last": "Cornthwaite",
       "group": "attackers",
-      "positions": "Striker",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Striker"
     },
     {
       "first": "Ciaran",
       "last": "Kilifin",
       "group": "attackers",
-      "positions": "Striker",
-      "sponsors": [],
-      "photo": "",
-      "fullTimeName": ""
+      "positions": "Striker"
     }
   ]
 }
