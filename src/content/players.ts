@@ -85,13 +85,6 @@ export const players: Player[] = [
     sponsor: "Ginger Discos",
   },
   {
-    first: "Kellen",
-    last: "Freeman",
-    positions: "Centre back / Central midfield",
-    group: "defenders",
-    sponsor: "Bull Beck Snack Bar",
-  },
-  {
     first: "Kieran",
     last: "Potts",
     positions: "Centre back / Central midfield",
@@ -109,6 +102,14 @@ export const players: Player[] = [
     positions: "Holding midfield or Central midfield",
     group: "midfielders",
     sponsor: "Cakes by Alexandra",
+  },
+  // Listed CB first in the guide; placed in midfield at the club's request.
+  {
+    first: "Kellen",
+    last: "Freeman",
+    positions: "Centre back / Central midfield",
+    group: "midfielders",
+    sponsor: "Bull Beck Snack Bar",
   },
   { first: "Adam", last: "Fisher", positions: "Central midfield", group: "midfielders" },
   { first: "Alfie", last: "Townend", positions: "Central midfield", group: "midfielders" },
