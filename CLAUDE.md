@@ -11,7 +11,11 @@ history, links and copy are copied verbatim into:
 - `src/content/home.tsx` — FAQ + home JSON-LD
 - `src/content/players.ts` — 2026/27 squad from the club's handwritten positional guide (one group per
   player = first position written); player sponsors only when confirmed by the club's social media.
-  Player stats are NOT copied: Full-Time blocks embedding/fetching, so the page links to Full-Time.
+- `src/content/player-stats.json` — Full-Time "Player Season Totals" (apps, goals, assists, POTM).
+  Rewritten every Sunday 20:00 by the desktop scheduled task `mo-player-stats-weekly`, which reads
+  Full-Time in a real browser (Cloudflare blocks server fetches; X-Frame-Options DENY) and runs
+  `node scripts/update-stats.mjs <rows.json> <date>`, then builds, commits and `vercel deploy --prod`.
+  Never hand-edit the numbers. Players map to Full-Time by "Last, First" or their `ft` field.
 Never reword, correct or invent club information. Change it only when the club asks.
 
 ## URLs
