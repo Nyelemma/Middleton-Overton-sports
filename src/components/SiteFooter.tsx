@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/site";
 import { Crest } from "./Crest";
 import { Year } from "./Year";
+import { CookieSettingsButton } from "./Analytics";
 import { ArrowUpRight, FacebookIcon, InstagramIcon } from "./icons";
 
 const clubLinks = [
@@ -97,9 +98,12 @@ export function SiteFooter() {
           <p>
             &copy; <Year /> {site.name}.
           </p>
-          <a href="#top" className="hover:text-ink">
-            Back to top ↑
-          </a>
+          <div className="flex gap-6">
+            <CookieSettingsButton className="hover:text-ink" />
+            <a href="#top" className="hover:text-ink">
+              Back to top ↑
+            </a>
+          </div>
         </div>
       </div>
     </footer>
