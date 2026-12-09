@@ -39,23 +39,29 @@ function loadWidget(code: string) {
   return queue;
 }
 
-/** Original site's results trim (verbatim logic): keep at most `maxResults` date+match blocks. */
+/** A results row that starts a match: "Sat 28 Nov 2026 14:00" (not Full-Time's "League" footer). */
+const MATCH_DATE = /^\s*(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b.*\d{4}/i;
+
+/**
+ * Keep only the `maxResults` most recent results. Full-Time lists results newest first, so the
+ * newest are the FIRST date+match blocks; older ones are removed. (The original site's version
+ * removed the first blocks instead, which hid the newest results once there were more than 10.)
+ */
 function trimToLastResults(root: HTMLElement, maxResults: number) {
   const table = root.querySelector("table");
   if (!table) return;
-  const trs = Array.prototype.slice.call(table.querySelectorAll("tr")) as HTMLTableRowElement[];
+  const trs = Array.from(table.rows);
   const blocks: HTMLTableRowElement[][] = [];
   for (let i = 0; i < trs.length - 1; i++) {
-    if (trs[i].querySelector('td[colspan="7"]')) {
+    const cell = trs[i].querySelector('td[colspan="7"]');
+    if (cell && MATCH_DATE.test(cell.textContent ?? "")) {
       blocks.push([trs[i], trs[i + 1]]);
       i++;
     }
   }
-  if (blocks.length <= maxResults) return;
-  const drop = blocks.length - maxResults;
-  for (let i = 0; i < drop; i++) {
-    blocks[i][0].remove();
-    blocks[i][1].remove();
+  for (const [dateRow, matchRow] of blocks.slice(maxResults)) {
+    dateRow.remove();
+    matchRow.remove();
   }
 }
 
