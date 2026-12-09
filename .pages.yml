@@ -21,8 +21,11 @@ content:
       - name: players
         label: Players
         type: object
-        list: true
-        description: "Drag to reorder. Players appear on the website in this order within their group."
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.first} {fields.last} ({fields.group})"
+        description: "Click a player to edit. Drag to reorder: players appear on the website in this order within their group."
         fields:
           - { name: first, label: First name, type: string, required: true }
           - { name: last, label: Surname, type: string, required: true }
