@@ -16,8 +16,7 @@
       "group": "defenders",
       "positions": "Right back / Right mid / Right attacking midfield",
       "sponsors": [
-        "Atkinsons Sandwich Bar",
-        "DaSh Fitness"
+        "Atkinsons Sandwich Bar"
       ],
       "fullTimeName": "Nye, Michael"
     },
@@ -37,7 +36,10 @@
       "first": "Cameron",
       "last": "Isherwood",
       "group": "midfielders",
-      "positions": "Right back/ Winger / Central midfield"
+      "positions": "Right back/ Winger / Central midfield",
+      "sponsors": [
+        "GR Maintenance"
+      ]
     },
     {
       "first": "Jack",
