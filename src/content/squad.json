@@ -25,7 +25,10 @@
       "first": "Miles",
       "last": "Davis",
       "group": "defenders",
-      "positions": "Right back"
+      "positions": "Right back",
+      "sponsors": [
+        "TouchlineLab"
+      ]
     },
     {
       "first": "Aidan",
