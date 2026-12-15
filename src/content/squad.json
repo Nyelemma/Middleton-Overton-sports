@@ -96,7 +96,10 @@
       "first": "James",
       "last": "Birch",
       "group": "defenders",
-      "positions": "Centre back"
+      "positions": "Centre back",
+      "sponsors": [
+        "Fitchies Plumbing & Heating"
+      ]
     },
     {
       "first": "Josh",
