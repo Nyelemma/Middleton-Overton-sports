@@ -8,9 +8,7 @@
       "positions": "Manager",
       "sponsors": [
         "Big Bad Brownie Bear"
-      ],
-      "photo": "",
-      "fullTimeName": ""
+      ]
     },
     {
       "first": "Niall",
@@ -45,7 +43,10 @@
       "first": "Aidan",
       "last": "Croskery",
       "group": "defenders",
-      "positions": "Left back / Right back"
+      "positions": "Left back / Right back",
+      "sponsors": [
+        "Aidan Croskery"
+      ]
     },
     {
       "first": "Cameron",
