@@ -3,7 +3,7 @@ import { FadeIn } from "@/components/FadeIn";
 import { Btn } from "@/components/Btn";
 import { JsonLd, pageGraph } from "@/components/JsonLd";
 import { PlayerCard } from "@/components/players/PlayerCard";
-import { groups, players, playerStatsUrl, sponsorsOf, squadSeason, statsUpdated } from "@/content/players";
+import { groups, isStaff, players, playerStatsUrl, sponsorsOf, squadSeason, statsUpdated } from "@/content/players";
 import { pageMetadata } from "@/lib/seo";
 
 const title = "Players | Middleton & Overton Sports FC";
@@ -26,7 +26,7 @@ export default function PlayersPage() {
           <dl className="flex gap-10">
             <div>
               <dt className="eyebrow text-subtle">Players</dt>
-              <dd className="display tabular mt-2 text-5xl">{players.length}</dd>
+              <dd className="display tabular mt-2 text-5xl">{players.filter((p) => !isStaff(p)).length}</dd>
             </div>
             <div>
               <dt className="eyebrow text-subtle">Player sponsors</dt>

@@ -9,7 +9,7 @@
 import squad from "./squad.json";
 import playerStats from "./player-stats.json";
 
-export type Group = "goalkeepers" | "defenders" | "midfielders" | "attackers";
+export type Group = "management" | "goalkeepers" | "defenders" | "midfielders" | "attackers";
 
 export type Player = {
   first: string;
@@ -24,6 +24,7 @@ export type Player = {
 };
 
 export const groups: { id: Group; label: string; short: string }[] = [
+  { id: "management", label: "Management", short: "STAFF" },
   { id: "goalkeepers", label: "Goalkeepers", short: "GK" },
   { id: "defenders", label: "Defenders", short: "DEF" },
   { id: "midfielders", label: "Midfielders", short: "MID" },
@@ -57,7 +58,10 @@ export const players: Player[] = (squad.players as RawPlayer[])
     };
   });
 
-export const squadSeason = clean(squad.season) || "2026/27";
+/** Staff (management) aren't players: no Full-Time stats strip, not in the player count. */
+export const isStaff = (p: Player) => p.group === "management";
+
+export const squadSeason =clean(squad.season) || "2026/27";
 
 export const sponsorsOf = (p: Player) => p.sponsors;
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { sponsorsOf, statsOf, type Player } from "@/content/players";
+import { isStaff, sponsorsOf, statsOf, type Player } from "@/content/players";
 import { Crest } from "../Crest";
 import { ArrowRight } from "../icons";
 
@@ -49,7 +49,7 @@ export function PlayerCard({ player, groupShort }: { player: Player; groupShort:
         </h3>
         <p className="mt-3 text-sm leading-snug text-ink/80">{player.positions}</p>
 
-        {stats ? (
+        {isStaff(player) ? null : stats ? (
           <dl
             className="mt-4 grid grid-cols-4 gap-px overflow-hidden rounded-[4px] border border-line bg-line"
             aria-label={`${player.first} ${player.last}: ${stats.apps} ${stats.apps === 1 ? "app" : "apps"}, ${stats.assists} ${stats.assists === 1 ? "assist" : "assists"}, ${stats.goals} ${stats.goals === 1 ? "goal" : "goals"}, ${stats.potm} POTM`}

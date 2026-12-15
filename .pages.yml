@@ -35,6 +35,7 @@ content:
             required: true
             options:
               values:
+                - { value: management, label: Management (manager & staff) }
                 - { value: goalkeepers, label: Goalkeepers }
                 - { value: defenders, label: Defenders }
                 - { value: midfielders, label: Midfielders }

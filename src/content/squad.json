@@ -2,6 +2,17 @@
   "season": "2026/27",
   "players": [
     {
+      "first": "Tom",
+      "last": "Smith",
+      "group": "management",
+      "positions": "Manager",
+      "sponsors": [
+        "Big Bad Brownie Bear"
+      ],
+      "photo": "",
+      "fullTimeName": ""
+    },
+    {
       "first": "Niall",
       "last": "Beresford",
       "group": "goalkeepers",
