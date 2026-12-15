@@ -49,7 +49,10 @@
       "first": "Jack",
       "last": "Burba",
       "group": "defenders",
-      "positions": "Full back / Wing"
+      "positions": "Full back / Wing",
+      "sponsors": [
+        "Tabic"
+      ]
     },
     {
       "first": "Jack",
@@ -87,7 +90,10 @@
       "first": "Josh",
       "last": "Stachurski",
       "group": "defenders",
-      "positions": "Centre back"
+      "positions": "Centre back",
+      "sponsors": [
+        "Tabic"
+      ]
     },
     {
       "first": "Keian",
@@ -147,7 +153,10 @@
       "first": "Adam",
       "last": "Fisher",
       "group": "midfielders",
-      "positions": "Central midfield"
+      "positions": "Central midfield",
+      "sponsors": [
+        "Tabic"
+      ]
     },
     {
       "first": "Alfie",
@@ -165,7 +174,10 @@
       "first": "Luke",
       "last": "Armstrong",
       "group": "midfielders",
-      "positions": "Central midfield"
+      "positions": "Central midfield",
+      "sponsors": [
+        "Tabic"
+      ]
     },
     {
       "first": "Tom",
@@ -198,7 +210,10 @@
       "first": "James",
       "last": "Pye",
       "group": "attackers",
-      "positions": "Striker / Winger"
+      "positions": "Striker / Winger",
+      "sponsors": [
+        "Tabic"
+      ]
     },
     {
       "first": "Josh",
